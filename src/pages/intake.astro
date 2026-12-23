@@ -2,6 +2,9 @@
 
 import Layout from '../layouts/Layout.astro';
 import IntakeWizard from '../components/IntakeWizard.astro';
+import { PLAYER_WEBSITE_OFFER_ENABLED } from '../lib/playerWebsite';
+
+if (!PLAYER_WEBSITE_OFFER_ENABLED) return Astro.redirect('/', 302);
 ---
 <Layout
   title="Player Website Intake | Circuit Stats"

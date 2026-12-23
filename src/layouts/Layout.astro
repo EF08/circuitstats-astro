@@ -15,7 +15,7 @@ import { EVAL_SEATS_LEFT } from '../lib/evalSeats.js';
 import GateModal from '../components/GateModal.astro';
 import MetaPixel from '../components/MetaPixel.astro';
 
-const SHOW_PLAYER_WEBSITE_HEADER_CTA = false;
+import { PLAYER_WEBSITE_OFFER_ENABLED } from '../lib/playerWebsite';
 
 export interface Props {
   title: string;
@@ -170,7 +170,7 @@ const navIcons: Record<string, string> = {
     {EVAL_SEATS_LEFT > 0 && <span class="hdr-cta-n"><span class="hdr-cta-dash" aria-hidden="true">– </span>{EVAL_SEATS_LEFT} left</span>}
   </a>
   */}
-  {SHOW_PLAYER_WEBSITE_HEADER_CTA && <a class="hdr-cta" href="/get-started" data-track="header:get-offers">Get your player website</a>}
+  {PLAYER_WEBSITE_OFFER_ENABLED && <a class="hdr-cta" href="/get-started" data-track="header:get-offers">Get your player website</a>}
 </header>}
 
 <main class:list={["main", { "main-no-nav": hideNav, "main-no-hdr": hideHeader }]}>

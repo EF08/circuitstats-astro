@@ -20,6 +20,10 @@
 // up by the site-wide [data-track] listener); inputs are 16px (iOS zoom rule).
 import Layout from '../layouts/Layout.astro';
 import IntakeWizard from '../components/IntakeWizard.astro';
+import { PLAYER_WEBSITE_OFFER_ENABLED } from '../lib/playerWebsite';
+
+if (!PLAYER_WEBSITE_OFFER_ENABLED) return Astro.redirect('/', 302);
+
 const SITE = 'https://www.circuitstats.com';
 
 // LAUNCH PRICE (Aug 2026) — the first 50 websites go at $99 + $9/month instead

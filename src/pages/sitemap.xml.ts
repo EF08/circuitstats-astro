@@ -1,6 +1,7 @@
 // sitemap.xml — enumerates every indexable real URL: scope pages (stats/leaders/
 // teams/compare for all 16 scopes), player pages, team pages. Excludes Session 2
 // + Abri (noindex) and the on-demand compare pairs.
+import { PLAYER_WEBSITE_OFFER_ENABLED } from '../lib/playerWebsite';
 import type { APIRoute } from 'astro';
 import { LEAGUES, BASE_LEAGUES } from '../lib/leagues';
 import { availableCatSlugs } from '../lib/catalog';
@@ -9,7 +10,8 @@ import { allPlayerRefs, teamSlug } from '../lib/slugs';
 const SITE = 'https://www.circuitstats.com';
 
 export const GET: APIRoute = () => {
-  const urls: string[] = ['/', '/get-started', '/free-evaluation'];
+  const urls: string[] = ['/', '/free-evaluation'];
+  if (PLAYER_WEBSITE_OFFER_ENABLED) urls.push('/get-started');
   for (const lg of LEAGUES) {
     urls.push(`${lg.urlBase}/stats`, `${lg.urlBase}/teams`, `${lg.urlBase}/compare`);
     // only boards that actually have qualifiers for this scope — an empty board

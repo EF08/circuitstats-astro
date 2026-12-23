@@ -2,6 +2,10 @@
 
 import Layout from '../layouts/Layout.astro';
 import { liveLabel } from '../lib/liveLabel.js';
+import { PLAYER_WEBSITE_OFFER_ENABLED } from '../lib/playerWebsite';
+
+if (!PLAYER_WEBSITE_OFFER_ENABLED) return Astro.redirect('/', 302);
+
 const SITE = 'https://www.circuitstats.com';
 ---
 <Layout
